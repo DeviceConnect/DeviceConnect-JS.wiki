@@ -1,7 +1,7 @@
 ## 目次
 |API|機能概要|
 |:--|:--|
-|[System API](#sytem)|スマートフォンのシステム情報を提供するAPI Device Connect ManagerのバージョンやサポートするAPI一覧、インストールされているデバイスプラグイン一覧などのアプリケーション情報を取得する。|
+|[System API](#system_api)|スマートフォンのシステム情報を提供するAPI Device Connect ManagerのバージョンやサポートするAPI一覧、インストールされているデバイスプラグイン一覧などのアプリケーション情報を取得する。|
 |[Device System Wakeup API](#system_device_wakeup)|デバイスプラグインの機能を有効にする。デバイスプラグインによっては、設定画面が起動してデバイスとの接続を行う。|
 |[System Events Unregister API](#system_events_unregister)|指定されたセッションキーに紐づくイベントを一挙に解除する。|
 |[System Show Keyword API](#system_keyword)|Device Connect Managerに対し、ユーザーが登録したキーワードの表示要求をする。|
@@ -13,7 +13,7 @@
 なし
 
 
-## <a name="system">System API
+## <a name="system_api">System API
 |インターフェース名称|Version|種別|
 |:--|:--|:--|
 |System API|2.0.0|同期I/F|
@@ -71,29 +71,36 @@ Device Connect ManagerのバージョンやサポートするAPI一覧、イン�
   </tr>
   <tr>
     <td>属性値</td>
-    <td rowspan="4"></td>
-    <td >id</td>
+    <td rowspan="5"></td>
+    <td>id</td>
     <td>string</td>
     <td>-</td>
     <td>デバイスプラグインを識別するID。</td>
   </tr>
   <tr>
     <td>属性値</td>
-    <td >name</td>
+    <td>name</td>
     <td>string</td>
     <td>-</td>
     <td>デバイスプラグイン名</td>
   </tr>
   <tr>
     <td>属性値</td>
-    <td >supports</td>
+    <td>version</td>
+    <td>string</td>
+    <td>-</td>
+    <td>デバイスプラグインのバージョン名</td>
+  </tr>
+  <tr>
+    <td>属性値</td>
+    <td>supports</td>
     <td>string[]</td>
     <td>-</td>
     <td>デバイスプラグインのサポートするプロファイル名の配列。</td>
   </tr>
   <tr>
     <td>属性値</td>
-    <td >packageName</td>
+    <td>packageName</td>
     <td>string</td>
     <td>○</td>
     <td>デバイスプラグインのパッケージ名。</td>
@@ -113,21 +120,41 @@ GET  http://localhost:4035/gotapi/system
 {
     "product":"Device Connect Manager",
     "version":"x.x",
-    "hmac":"yyyyy",
     "result":0,
     "version":"1.0",
     "supports":[
-        "network_service_discovery",
+        "authorization",
+        "availability",
+        "servicediscovery",
+    	"serviceinfomation",
         "system"
     ],
    "plugins": [
        {
            "id": "xxx1.localhost.deviceconnect.org",
-           "name": "Exampleデバイスプラグイン"
+           "name": "Exampleデバイスプラグイン",
+           "version": "1.0.0",
+           "supports": [
+               "authorization",
+               "battery",
+               "servicediscovery",
+               "serviceinfomation",
+               "system"
+           ],
+           "packageName": "com.example.deviceplugin"
        },
        {
            "id": "xxx2.localhost.deviceconnect.org",
-           "name": "Sampleデバイスプラグイン"
+           "name": "Sampleデバイスプラグイン",
+           "version": "1.0.0",
+           "supports": [
+               "authorization",
+               "light",
+               "servicediscovery",
+               "serviceinfomation",
+               "system"
+           ],
+           "packageName": "com.sample.deviceplugin"
        }
    ]
 }
@@ -177,7 +204,6 @@ PUT  http://localhost:4035/gotapi/system/device/wakeup					```
 {
     "product":"Device Connect Manager",
     "version":"x.x",
-    "hmac":"yyyyy",
     "result":0
 }
 ```
@@ -221,7 +247,6 @@ DELETE  http://localhost:4035/gotapi/system/events?sessionKey=xxx&accessToken=xx
 {
     "product":"Device Connect Manager",
     "version":"x.x",
-    "hmac":"yyyyy",
     "result":0
 }
 ```
@@ -261,7 +286,6 @@ PUT  http://localhost:4035/gotapi/system/keyword
 {
     "product":"Device Connect Manager",
     "version":"x.x",
-    "hmac":"yyyyy",
     "result":0
 }
 ```
