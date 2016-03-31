@@ -68,30 +68,30 @@ index.html<br>
 ```html
 <html>
 <head>
-    <title>Sample</title>
-    <script src="js/dconnectsdk-2.0.0.js" type="text/javascript"></script>
-    <script>
-        function getVersion() {
-            dConnect.checkDeviceConnect(function(apiVersion) {
-                   alert(apiVersion);
-              }, function(errorCode, errorMessage) {
-                    switch (errorCode) {
-                    case dConnect.constants.ErrorCode.ACCESS_FAILED:
-                               alert("Requested to start Device Connect Manager.");
-                               break;
-                    default:
-                               alert(errorMessage);
-                               break;
-                     }
-              });
-        }
-    </script>
+  <title>Sample</title>
+  <meta name="viewport" content="width=device-width, user-scalable=no" />
+  <script src="js/dconnectsdk-2.0.0.js" type="text/javascript"></script>
+  <script>
+    function getVersion() {
+      dConnect.checkDeviceConnect(function(apiVersion) {
+       alert(apiVersion);
+     }, function(errorCode, errorMessage) {
+      switch (errorCode) {
+        case dConnect.constants.ErrorCode.ACCESS_FAILED:
+        alert("Requested to start Device Connect Manager.");
+        break;
+        default:
+        alert(errorMessage);
+        break;
+      }
+    });
+    }
+  </script>
 </head>
 <body>
-    <input type="button" value="button" onclick="getVersion();">
+  <input type="button" value="button" onclick="getVersion();">
 </body>
 </hrml>
-
 ```
 
 任意のサーバにアップロードしたindex.html に、AndroidのChromeブラウザを起動し、接続します。ボタンを押して、Device ConnectのVersionが取得できたら成功です。
@@ -405,7 +405,7 @@ function searchServiceInformation(serviceId) {
     builder.setAccessToken(accessToken);
     var uri = builder.build();
 
-    dConnect.get(uri, null, null, function(json) {
+    dConnect.get(uri, null, function(json) {
         if (json.result == 0) {
             var str = "";
             for (var i = 0; i < json.supports.length; i++) {
@@ -444,7 +444,7 @@ function searchServiceInformation(serviceId) {
 というURIが生成されます。このURIを用いて、dConnect.get()で、そのURIへのリクエストを送ります。レスポンスは、JSON形式で送られてきます。
 
 ```javascript
-    dConnect.get(uri, null, null, function(json) {
+    dConnect.get(uri, null, function(json) {
         if (json.result == 0) {
             var str = "";
             for (var i = 0; i < json.supports.length; i++) {
@@ -593,7 +593,7 @@ function searchServiceInformation(serviceId) {
     builder.setAccessToken(accessToken);
     var uri = builder.build();
 
-    dConnect.get(uri, null, null, function(json) {
+    dConnect.get(uri, null, function(json) {
         if (json.result == 0) {
             var str = "";
             for (var i = 0; i < json.supports.length; i++) {
