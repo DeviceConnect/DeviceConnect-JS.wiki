@@ -3,6 +3,7 @@
 |プロファイル|機能概要|
 |:--|:--|
 |[[AirConditioner|AirConditioner-Profile]]|エアーコンディショナー機器の操作機能を提供するprofile|
+|[[AtmosphericPressure|AtmosphericPressure-Profile]]|気圧計の操作機能を提供するProfile|
 |[[Authorization|Authorization-Profile]]|Local OAuthのクライアント操作機能を提供するProfile|
 |[[Availability|Availability-Profile]]|ホストデバイス上でDevice Connect Managerが起動しているかどうかを確認する機能を提供するProfile|
 |[[Battery|Battery-Profile]]|バッテリー情報取得機能を提供するProfile|
@@ -23,6 +24,7 @@
 |[[Light|Light-Profile]]|ライト機能を提供するProfile|
 |[[MediaPlayer|MediaPlayer-Profile]]|メディアの再生状態の変更機能を提供するProfile|
 |[[MediaStreamRecording|MediaStreamRecording-Profile]]|写真撮影、動画録画、音声録音の操作機能を提供するProfile|
+|[[MessageHook|MessageHook-Profile]]|メッセージ送受信の機能を提供するProfile|
 |[[Notification|Notification-Profile]]|ノーティフィケーションの操作機能を提供するProfile|
 |[[Phone|Phone-Profile]]|通話および操作機能を提供するProfile|
 |[[PowerMeter|PowerMeter-Profile]]|電力量を取得する機能を提供するProfile|
@@ -38,3 +40,8 @@
 |[[TV|TV-Profile]]|TV機器を操作する機能を提供するProfile|
 |[[Vibration|Vibration-Profile]]|バイブレーション操作機能を提供するProfile|
 |[[VideoChat|VideoChat-Profile]]|ビデオチャット機能を提供するProfile|
+|[[ECG|ECG-Profile]]|ECGを通知する機能を提供するProfile|
+|[[StressEstimation|StressEstimation-Profile]]|ストレス推定を通知する機能を提供するProfile|
+|[[PoseEstimation|PoseEstimation-Profile]]|姿勢推定を通知する機能を提供するProfile|
+|[[WalkState|WalkState-Profile]]|歩行状態を通知する機能を提供するProfile|
+

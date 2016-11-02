@@ -4,8 +4,8 @@
 
 * [1\.   はじめに](#section1)
 * [2\. Device Connect について](#section2)
- * [2.1\. Device Connect対応のProfile](#section2_1)
- * [2.2\. Device Connectへの接続](#section2_2)
+ * [2.1\. Device Connectプロファイル](#section2_1)
+ * [2.2\. Device Connectシステムへの接続](#section2_2)
  * [2.3\. サンプルの作成](#section2_3)
 * [3\. SDKを用いたHTML5アプリケーションの開発](#section3)
  * [3.1\. AccessTokenをDevice Connectから取得](#section3_1)
@@ -16,7 +16,7 @@
 
 ## <a name="section1">1. はじめに
 
-本ドキュメントは、Device Connect API 1.0を用いてHTML5アプリを開発する手法について解説します。HTML5に関する一般的な知識と、JavaScriptに関する一般的な知識を保持している事を前提に、解説していきます。
+本ドキュメントは、Device Connect APIを用いてHTML5アプリを開発する方法について解説します。HTML5に関する一般的な知識と、JavaScriptに関する一般的な知識を保持している事を前提に、解説していきます。
 
 
 
@@ -24,32 +24,32 @@
 
 Device Connectでは、RESTfulで、命令やデータの送受信が可能です。各処理は、Profileという形でURIが割り振られ、そのURIをJavaあるいはJavaScriptなどで呼び出す事で、処理を行います。
 
-### <a name="section2_1">2.1. Device Connect対応のProfile
+### <a name="section2_1">2.1. Device Connectプロファイル
 
-Device Connectで、サポートしている標準Profileを以下に示します。
+Device Connectシステム上で定義されている主なプロファイルのリストを以下に示します。
 
-|Profile名|説明|
+|プロファイル名|説明|
 |:---|:---|
-|Authorization API|Local OAuthのクライアントを操作します。|
-|Availability|ホストデバイス上でDevice Connect Managerが起動しているかどうかを確認します。|
-|Service Information|周辺機器のシステム情報を取得します。|
-|System API|Device Connect本体の情報や、プラグインの情報、プラグインの設定画面の起動などを行います。|
-|Battery Status API|バッテリーの状態を保持します。|
-|Proximity API|デバイスと物体との近接状態を取得します。|
-|Media Player API|メディアの再生(音声, 音楽, 動画)を行います。|
-|Service Discovery API|デバイスの対応Profile一覧を取得します。|
-|Vibration API|デバイスをバイブレートする命令を送ります。|
-|Notification API|デバイスに通知(Notification)を行います。|
-|Setting API|デバイスの設定(音量, 画面輝度, 画面スリープ時間等)を行います。|
-|DeviceOrientation API|デバイスの加速度等を取得します。|
-|File API|デバイスとFileの送信、受信等を行います。|
-|File Descriptor API|デバイスにFileの生成、書き込み/読み込み等を行います。|
-|MediaStream Recording API|メディアの録音(音声,音楽,動画)を行います。|
-|Phone API|デバイスに電話発信の命令を送ります。|
+|Availability|ホストデバイス上でDevice Connectシステムが起動しているかどうかを確認します。|
+|Authorization|Device Connectサービスへのアクセス許可をユーザーに対して求めます。|
+|Service Discovery|Device Connectサービスの一覧を取得します。|
+|Service Information|Device Connectサービスについての情報を取得します。|
+|System|Device Connectシステム自体の情報や、プラグインの情報、プラグインの設定画面の起動などを行います。|
+|Battery|バッテリーの状態を保持します。|
+|Proximity|デバイスと物体との近接状態を取得します。|
+|Media Player|メディアの再生(音声・音楽・動画)を行います。|
+|Vibration|デバイスをバイブレートする命令を送ります。|
+|Notification|デバイスに通知を行います。|
+|Setting|デバイスの設定(音量・画面輝度・画面スリープ時間等)を行います。|
+|Device Orientation|デバイスの加速度等を取得します。|
+|File|デバイスへのファイル送信、デバイスからのファイル受信等を行います。|
+|File Descriptor|デバイスにファイルの生成、書き込み/読み込み等を行います。|
+|MediaStream Recording|メディアの録音(音声・音楽・動画)を行います。|
+|Phone|デバイスに電話発信の命令を送ります。|
 
-### <a name="section2_2">2.2. Device Connectへの接続
+### <a name="section2_2">2.2. Device Connectシステムへの接続
 
-Device Connectに接続し値を取得するサンプルを作りながら解説していきます。Device Connectでは、HTML5で開発されるアプリケーションは、スマートデバイス内のローカルに起動しているHTTPサーバに問い合わせをおこなう事で、ハードウェアの操作や、情報取得を行う事が可能です。
+Device Connectシステムに接続し値を取得するサンプルを作りながら解説していきます。Device Connectでは、HTML5で開発されるアプリケーションは、スマートデバイス内のローカルに起動しているHTTPサーバに問い合わせをおこなう事で、ハードウェアの操作や、情報取得を行う事が可能です。
 
 <a href="img_HTMLApplicationManual/image1.png" target="_blank">
 <img src="img_HTMLApplicationManual/image1.png" border="0"
@@ -172,8 +172,8 @@ var myAppName = "com.test.html5.app1";
 
 function authorization(){
 
-      var scopes = Array("battery", "connect", "deviceorientation", "file_descriptor", "file", "media_player",
-    		"mediastream_recording", "notification", "phone", "proximity", "settings", "vibration",
+      var scopes = Array("battery", "connect", "deviceorientation", "fileDescriptor", "file", "mediaPlayer",
+    		"mediastreamRecording", "notification", "phone", "proximity", "settings", "vibration",
     		"serviceinformation", "servicediscovery");
 
 
@@ -194,8 +194,8 @@ function authorization(){
 以下の箇所では、Hostデバイスプラグインが対応しているProfileの一覧を指定しています。
 必要に応じて、Profile名を制限してください。
 ```javascript
-      var scopes = Array("battery", "connect", "deviceorientation", "file_descriptor", "file", "media_player",
-    		"mediastream_recording", "notification", "phone", "proximity", "settings", "vibration",
+      var scopes = Array("battery", "connect", "deviceorientation", "fileDescriptor", "file", "mediaPlayer",
+    		"mediastreamRecording", "notification", "phone", "proximity", "settings", "vibration",
     		"serviceinformation", "servicediscovery");
 
 ```
@@ -268,9 +268,9 @@ var myAppName = "com.test.html5.app1";
 // アクセストークンの発行を要求
 function authorization(){
 
-      var scopes = Array("battery", "connect", "deviceorientation", "file_descriptor", "file", "media_player",
-    		"mediastream_recording", "notification", "phone", "proximity", "settings", "vibration", "light",
-    		"remote_controller", "drive_controller", "mhealth", "sphero", "dice", "temperature","camera",
+      var scopes = Array("battery", "connect", "deviceorientation", "fileDescriptor", "file", "mediaPlayer",
+    		"mediastreamRecording", "notification", "phone", "proximity", "settings", "vibration", "light",
+    		"remoteController", "driveController", "mhealth", "sphero", "dice", "temperature","camera",
     		"serviceinformation", "servicediscovery");
 
 
@@ -356,9 +356,9 @@ var myAppName = "com.test.html5.app1";
 // アクセストークンの発行を要求
 function authorization(){
 
-      var scopes = Array("battery", "connect", "deviceorientation", "file_descriptor", "file", "media_player",
-    		"mediastream_recording", "notification", "phone", "proximity", "settings", "vibration", "light",
-    		"remote_controller", "drive_controller", "mhealth", "sphero", "dice", "temperature","camera",
+      var scopes = Array("battery", "connect", "deviceorientation", "fileDescriptor", "file", "mediaPlayer",
+    		"mediastreamRecording", "notification", "phone", "proximity", "settings", "vibration", "light",
+    		"remoteController", "driveController", "mhealth", "sphero", "dice", "temperature","camera",
     		"serviceinformation", "servicediscovery");
 
 
@@ -475,7 +475,7 @@ URIが、POSTの場合はdConnect.post()を、PUTの場合はdConnect.put()を�
  width="270" height="480" alt="" /></a></center>
 
 
-ここから先は、Host Pluginが必須になります。mediastream_recordingプロファイルが選択され、Hostプラグインが写真を撮影し、撮影した写真をブラウザに表示するサンプルを作成します。　
+ここから先は、Host Pluginが必須になります。mediastreamRecordingプロファイルが選択され、Hostプラグインが写真を撮影し、撮影した写真をブラウザに表示するサンプルを作成します。　
  Host Pluginのインストール方法は、[こちら](https://github.com/DeviceConnect/DeviceConnect-Android/wiki/Host-Build)などを参考にしてください。
 
 <br>
@@ -544,9 +544,9 @@ var myAppName = "com.test.html5.app1";
 // アクセストークンの発行を要求
 function authorization(){
 
-      var scopes = Array("battery", "connect", "deviceorientation", "file_descriptor", "file", "media_player",
-    		"mediastream_recording", "notification", "phone", "proximity", "settings", "vibration", "light",
-    		"remote_controller", "drive_controller", "mhealth", "sphero", "dice", "temperature","camera",
+      var scopes = Array("battery", "connect", "deviceorientation", "fileDescriptor", "file", "mediaPlayer",
+    		"mediastreamRecording", "notification", "phone", "proximity", "settings", "vibration", "light",
+    		"remoteController", "driveController", "mhealth", "sphero", "dice", "temperature","camera",
     		"serviceinformation", "servicediscovery");
 
 
@@ -617,7 +617,7 @@ function searchServiceInformation(serviceId) {
 
 // Profile別処理の分岐
 function searchProfile(serviceId, profile) {
-   	if (profile == "mediastream_recording") {
+   	if (profile == "mediastreamRecording") {
         doTakePhoto(serviceId);
     }
 }
@@ -626,7 +626,7 @@ function searchProfile(serviceId, profile) {
 function doTakePhoto(serviceId) {
 
     var builder = new dConnect.URIBuilder();
-    builder.setProfile("mediastream_recording");
+    builder.setProfile("mediastreamRecording");
     builder.setAttribute("takephoto");
     builder.setServiceId(serviceId);
     builder.setAccessToken(accessToken);
@@ -651,7 +651,7 @@ function doTakePhoto(serviceId) {
 }
 ```
 
-Profile一覧から、mediastream_recordingを選択すると写真の撮影が行われ、ページの一番下に撮影した画像が表示されます。
+Profile一覧から、mediastreamRecordingを選択すると写真の撮影が行われ、ページの一番下に撮影した画像が表示されます。
 
 <center>
 <a href="img_HTMLApplicationManual/image7.png" target="_blank">
