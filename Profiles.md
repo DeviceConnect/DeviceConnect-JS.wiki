@@ -9,7 +9,7 @@
 |[[Battery|Battery-Profile]]|バッテリー情報取得機能を提供するProfile|
 |[[Camera|Camera-Profile]]|ズーム操作機能を提供するProfile|
 |[[Canvas|Canvas-Profile]]|画像の描画・削除機能を提供するProfile|
-|[[Connect|Connect-Profile]]|ネットワーク接続情報を提供するProfile|
+|[[Connection|Connection-Profile]]|ネットワーク接続情報を提供するProfile|
 |[[DeviceOrientation|DeviceOrientation-Profile]]|センサー情報取得機能を提供するProfile|
 |[[Dice|Dice-Profile]]|Dice+が搭載するセンサー情報取得機能を提供するProfile|
 |[[DriveController|DriveController-Profile]]|駆動指示機能を提供するProfile|
@@ -32,7 +32,7 @@
 |[[RemoteController|RemoteController-Profile]]|赤外線などの信号の送受信機能を提供するProfile|
 |[[ServiceDiscovery|ServiceDiscovery-Profile]]|デバイス検索機能を提供するProfile|
 |[[ServiceInformation|ServiceInformation-Profile]]|デバイスの情報を提供するProfile|
-|[[Settings|Settings-Profile]]|各種設定状態の取得および設定機能を提供するProfile|
+|[[Setting|Setting-Profile]]|各種設定状態の取得および設定機能を提供するProfile|
 |[[Sphero|Sphero-Profile]]|Spheroが搭載しているセンサー検知を通知するProfile|
 |[[System|System-Profile]]|デバイスのシステム情報取得機能を提供するProfile|
 |[[Temperature|Temperature-Profile]]|温度を取得する機能を提供するProfile|
@@ -44,4 +44,3 @@
 |[[StressEstimation|StressEstimation-Profile]]|ストレス推定を通知する機能を提供するProfile|
 |[[PoseEstimation|PoseEstimation-Profile]]|姿勢推定を通知する機能を提供するProfile|
 |[[WalkState|WalkState-Profile]]|歩行状態を通知する機能を提供するProfile|
-

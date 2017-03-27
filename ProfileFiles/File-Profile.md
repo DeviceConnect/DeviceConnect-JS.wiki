@@ -33,7 +33,7 @@ http://dev.w3.org/2009/dap/file-system/file-dir-sys.html
 |論理名|物理名|データ型|省略|設定値|
 |:--|:--|:--|:--|:--|
 |サービスID|serviceId|string|-|取得対象デバイス|
-|ファイル名|fileName|string|-|ファイル名|
+|ファイルパス|path|string|-|ファイル名とパス|
 |マイムタイプ|mimeType|string|-|送信するファイルのマイムタイプ|
 |ファイルのbinary|data|binary|○|送信するファイルのbinary。uriと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
 |URI|uri|string|○|ContentProviderのURI。このURIに送信するデータを格納する。dataと同時に省略することはできない。両方指定した場合はdataが優先され、uriは無視される。|
@@ -128,7 +128,7 @@ GET  http://localhost:4035/gotapi/file/receive?serviceId=localhost.deviceconnect
 ### リクエスト
 |HTTPメソッド|URI|
 |:--|:--|
-|GET/gotapi/file/list|
+|GET|/gotapi/file/list|
 
 |論理名|物理名|データ型|省略|設定値|
 |:--|:--|:--|:--|:--|
@@ -177,7 +177,7 @@ GET  http://localhost:4035/gotapi/file/receive?serviceId=localhost.deviceconnect
   </tr>
   <tr>
     <td>属性値</td>
-    <td rowspan="5"></td>
+    <td rowspan="7"></td>
     <td >path</td>
     <td>string</td>
     <td>-</td>
